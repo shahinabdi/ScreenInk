@@ -1,6 +1,6 @@
 # ScreenInk
 
-Draw on top of anything on your Windows screen: slides, videos, code, a browser. Works like Epic Pen.
+Draw on top of anything on your Windows screen: slides, videos, code, a browser. A free alternative to Epic Pen.
 
 ## Features
 
@@ -14,6 +14,17 @@ Draw on top of anything on your Windows screen: slides, videos, code, a browser.
 - **Unlimited undo and redo** across all monitors. One erase gesture counts as one undo step.
 - **Screenshots** of all screens with your ink, saved to `Pictures\ScreenInk` and copied to the clipboard.
 - **Tray icon**, collapsible toolbar that you can drag between monitors, and settings that are remembered between sessions.
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/toolbar.png" alt="ScreenInk drawing toolbar" height="560">
+  <img src="docs/screenshots/settings.png" alt="ScreenInk settings, shortcuts, and developer links" height="560">
+</p>
+
+## A free Epic Pen alternative
+
+ScreenInk is free to use and provides screen annotation tools including pen pressure, highlighter, eraser, shapes, screenshots, and whiteboard or blackboard backgrounds. It is an alternative to [Epic Pen](https://epicpen.com/), which also offers a free Basic edition. Compare their current features and terms on the [Epic Pen website](https://epicpen.com/).
 
 ## Shortcuts
 
