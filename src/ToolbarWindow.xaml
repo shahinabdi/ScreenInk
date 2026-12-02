@@ -1,0 +1,143 @@
+<Window x:Class="ScreenInk.ToolbarWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ScreenInk"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        ResizeMode="NoResize"
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="Manual"
+        UseLayoutRounding="True">
+
+    <Border Margin="12" CornerRadius="14" Background="#F21C1D22" BorderBrush="#30FFFFFF" BorderThickness="1" Padding="3,2,3,4">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="18" ShadowDepth="3" Opacity="0.5" Color="Black" />
+        </Border.Effect>
+
+        <StackPanel Orientation="Horizontal">
+
+            <!-- ===== main column ===== -->
+            <StackPanel Width="80">
+
+                <Border x:Name="Grip" Height="22" Background="Transparent" Cursor="SizeAll" ToolTip="Drag to move"
+                        MouseLeftButtonDown="Grip_MouseLeftButtonDown"
+                        MouseMove="Grip_MouseMove"
+                        MouseLeftButtonUp="Grip_MouseLeftButtonUp"
+                        LostMouseCapture="Grip_LostMouseCapture">
+                    <TextBlock Text="&#xE76F;" FontFamily="{StaticResource IconFont}" FontSize="16" Foreground="#80FFFFFF"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+
+                <StackPanel x:Name="Body">
+
+                    <!-- tools -->
+                    <UniformGrid Columns="2">
+                        <RadioButton x:Name="ToolCursor" Tag="Cursor" Style="{StaticResource ToolButton}" Checked="Tool_Checked"
+                                     ToolTip="Mouse – use your apps, ink stays  (Esc / Ctrl+Shift+D)">
+                            <Path Data="M0,0 L0,15.5 L4,12 L6.8,18.2 L9.2,17.2 L6.5,11 L11.5,11 Z"
+                                  Fill="{StaticResource IconBrush}" Width="11" Height="17" Stretch="Uniform" />
+                        </RadioButton>
+                        <RadioButton x:Name="ToolPen" Tag="Pen" Style="{StaticResource ToolButton}" Checked="Tool_Checked"
+                                     Content="&#xE70F;" ToolTip="Pen  (P)" />
+                        <RadioButton x:Name="ToolHighlighter" Tag="Highlighter" Style="{StaticResource ToolButton}" Checked="Tool_Checked"
+                                     Content="&#xE7E6;" ToolTip="Highlighter  (H)" />
+                        <RadioButton x:Name="ToolEraser" Tag="Eraser" Style="{StaticResource ToolButton}" Checked="Tool_Checked"
+                                     Content="&#xE75C;" ToolTip="Eraser  (E)" />
+                        <RadioButton x:Name="ToolLine" Tag="Line" Style="{StaticResource ToolButton}" Checked="Tool_Checked"
+                                     ToolTip="Line  (L) – hold Shift to snap to 45°">
+                            <Path Data="M1,15 L15,1" Stroke="{StaticResource IconBrush}" StrokeThickness="2"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="16" Height="16" />
+                        </RadioButton>
+                        <RadioButton x:Name="ToolArrow" Tag="Arrow" Style="{StaticResource ToolButton}" Checked="Tool_Checked"
+                                     ToolTip="Arrow  (A) – hold Shift to snap to 45°">
+                            <Path Data="M1,15 L15,1 M7,1 L15,1 L15,9" Stroke="{StaticResource IconBrush}" StrokeThickness="2"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Width="16" Height="16" />
+                        </RadioButton>
+                        <RadioButton x:Name="ToolRectangle" Tag="Rectangle" Style="{StaticResource ToolButton}" Checked="Tool_Checked"
+                                     ToolTip="Rectangle  (R) – hold Shift for a square">
+                            <Rectangle Width="17" Height="13" Stroke="{StaticResource IconBrush}" StrokeThickness="2" RadiusX="1.5" RadiusY="1.5" />
+                        </RadioButton>
+                        <RadioButton x:Name="ToolEllipse" Tag="Ellipse" Style="{StaticResource ToolButton}" Checked="Tool_Checked"
+                                     ToolTip="Ellipse  (O) – hold Shift for a circle">
+                            <Ellipse Width="17" Height="14" Stroke="{StaticResource IconBrush}" StrokeThickness="2" />
+                        </RadioButton>
+                    </UniformGrid>
+
+                    <Border Style="{StaticResource Sep}" />
+
+                    <!-- colours (swatches are inserted in code before the custom button) -->
+                    <WrapPanel x:Name="ColorPanel" Width="76" HorizontalAlignment="Center">
+                        <Button x:Name="CustomColor" Style="{StaticResource CustomSwatch}" Click="CustomColor_Click" ToolTip="Custom colour…" />
+                    </WrapPanel>
+
+                    <!-- size -->
+                    <Grid Height="34" Margin="0,4,0,0" Background="Transparent" ToolTip="Size – mouse wheel or + / −">
+                        <Ellipse x:Name="SizePreview" Width="6" Height="6" Fill="Red" Stroke="#60FFFFFF" StrokeThickness="1"
+                                 HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Grid>
+                    <Slider x:Name="SizeSlider" Minimum="1" Maximum="80" Width="72" HorizontalAlignment="Center"
+                            IsMoveToPointEnabled="True" Focusable="False" ValueChanged="SizeSlider_ValueChanged" />
+                    <TextBlock x:Name="SizeText" Foreground="#99FFFFFF" FontSize="10" HorizontalAlignment="Center" Margin="0,1,0,2" />
+
+                    <Border Style="{StaticResource Sep}" />
+
+                    <!-- actions -->
+                    <UniformGrid Columns="2">
+                        <Button x:Name="UndoBtn" Style="{StaticResource ActionButton}" Content="&#xE7A7;" Click="Undo_Click" ToolTip="Undo  (Ctrl+Z)" />
+                        <Button x:Name="RedoBtn" Style="{StaticResource ActionButton}" Content="&#xE7A6;" Click="Redo_Click" ToolTip="Redo  (Ctrl+Y)" />
+                        <Button Style="{StaticResource ActionButton}" Content="&#xE74D;" Click="Clear_Click" ToolTip="Clear all ink  (Delete)" />
+                        <Button x:Name="BoardBtn" Style="{StaticResource ActionButton}" Content="&#xE7F4;" Click="Board_Click"
+                                ToolTip="Board: off → whiteboard → blackboard  (W / B)" />
+                        <Button Style="{StaticResource ActionButton}" Content="&#xE722;" Click="Screenshot_Click"
+                                ToolTip="Screenshot to Pictures\ScreenInk + clipboard  (S)" />
+                        <Button x:Name="HideBtn" Style="{StaticResource ActionButton}" Content="&#xE890;" Click="Hide_Click"
+                                ToolTip="Hide / show ink  (Ctrl+Shift+H hides everything)" />
+                        <Button x:Name="SettingsBtn" Style="{StaticResource ActionButton}" Content="&#xE713;" Click="Settings_Click" ToolTip="Settings &amp; shortcuts" />
+                        <Button x:Name="CollapseInner" Style="{StaticResource ActionButton}" Content="&#xE70E;" Click="Collapse_Click" ToolTip="Collapse toolbar" />
+                    </UniformGrid>
+                </StackPanel>
+
+                <!-- always visible, even collapsed -->
+                <UniformGrid Columns="2">
+                    <Button x:Name="ExpandBtn" Style="{StaticResource ActionButton}" Content="&#xE70D;" Click="Collapse_Click"
+                            ToolTip="Expand toolbar" Visibility="Collapsed" />
+                    <Button x:Name="DrawToggleBtn" Style="{StaticResource ActionButton}" Content="&#xE70F;" Click="DrawToggle_Click"
+                            ToolTip="Toggle draw / mouse  (Ctrl+Shift+D)" Visibility="Collapsed" />
+                </UniformGrid>
+                <Button Style="{StaticResource ActionButton}" Content="&#xE711;" Click="Exit_Click" ToolTip="Exit ScreenInk"
+                        HorizontalAlignment="Center" />
+            </StackPanel>
+
+            <!-- ===== settings side panel ===== -->
+            <StackPanel x:Name="SettingsPanel" Width="200" Visibility="Collapsed" Margin="8,6,6,6">
+                <TextBlock Text="Settings" FontWeight="SemiBold" FontSize="14" Foreground="White" Margin="0,0,0,8" />
+                <CheckBox x:Name="ChkPressure" Style="{StaticResource DarkCheck}" Click="Option_Click" Content="Pen pressure" />
+                <CheckBox x:Name="ChkSmoothing" Style="{StaticResource DarkCheck}" Click="Option_Click" Content="Stroke smoothing" />
+                <CheckBox x:Name="ChkEraseStroke" Style="{StaticResource DarkCheck}" Click="Option_Click" Content="Eraser removes whole strokes" />
+
+                <Button Style="{StaticResource TextButton}" Margin="0,10,0,0" Click="OpenShots_Click" Content="Open screenshots folder" />
+
+                <TextBlock Text="Shortcuts" FontWeight="SemiBold" Foreground="White" Margin="0,14,0,4" />
+                <TextBlock Foreground="#B3FFFFFF" FontSize="11" TextWrapping="Wrap" LineHeight="16">
+                    <Run Text="Always:" FontWeight="SemiBold" /><LineBreak />
+                    <Run Text="Ctrl+Shift+D  draw / mouse" /><LineBreak />
+                    <Run Text="Ctrl+Shift+H  hide / show all" /><LineBreak />
+                    <LineBreak />
+                    <Run Text="While drawing:" FontWeight="SemiBold" /><LineBreak />
+                    <Run Text="Esc  back to mouse" /><LineBreak />
+                    <Run Text="P pen · H highlighter · E eraser" /><LineBreak />
+                    <Run Text="L line · A arrow · R rect · O ellipse" /><LineBreak />
+                    <Run Text="1–8 colours · + / − or wheel  size" /><LineBreak />
+                    <Run Text="Ctrl+Z undo · Ctrl+Y redo" /><LineBreak />
+                    <Run Text="Delete clear · S screenshot" /><LineBreak />
+                    <Run Text="W whiteboard · B blackboard" /><LineBreak />
+                    <Run Text="Shift while drawing a shape = snap" />
+                </TextBlock>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>
