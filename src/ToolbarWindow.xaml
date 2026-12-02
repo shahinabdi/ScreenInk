@@ -137,6 +137,21 @@
                     <Run Text="W whiteboard · B blackboard" /><LineBreak />
                     <Run Text="Shift while drawing a shape = snap" />
                 </TextBlock>
+
+                <TextBlock Text="Developer" FontWeight="SemiBold" Foreground="White" Margin="0,14,0,4" />
+                <TextBlock Text="Shahin ABDI" Foreground="#B3FFFFFF" FontSize="11" />
+                <TextBlock Text="Python Developer · Data Engineer" Foreground="#99FFFFFF" FontSize="10" Margin="0,2,0,4" />
+                <TextBlock FontSize="10">
+                    <Hyperlink NavigateUri="https://github.com/shahinabdi" RequestNavigate="OpenLink" Foreground="#80BFFF">GitHub</Hyperlink>
+                    <Run Text=" · " Foreground="#99FFFFFF" />
+                    <Hyperlink NavigateUri="https://www.shahinabdi.com" RequestNavigate="OpenLink" Foreground="#80BFFF">Website</Hyperlink>
+                    <Run Text=" · " Foreground="#99FFFFFF" />
+                    <Hyperlink NavigateUri="https://www.linkedin.com/in/shahinabdi" RequestNavigate="OpenLink" Foreground="#80BFFF">LinkedIn</Hyperlink>
+                </TextBlock>
+                <TextBlock TextWrapping="Wrap" FontSize="10" Foreground="#B3FFFFFF" Margin="0,6,0,0">
+                    <Run Text="Want to contribute? " />
+                    <Hyperlink NavigateUri="https://github.com/shahinabdi/ScreenInk" RequestNavigate="OpenLink" Foreground="#80BFFF">Visit the project on GitHub</Hyperlink>
+                </TextBlock>
             </StackPanel>
         </StackPanel>
     </Border>

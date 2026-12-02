@@ -43,7 +43,9 @@ Draw on top of anything on your Windows screen: slides, videos, code, a browser.
 2. Double-click `build.bat`. The output is `dist\ScreenInk.exe`, a single self-contained file of about 70 MB. Your target PC does not need .NET installed.
 
 **Option B: GitHub Actions**
-Push this folder to a GitHub repo. The included workflow builds the `.exe` on `windows-latest`. Download it from the run's **Artifacts**.
+Push this folder to a GitHub repo. The workflow builds the `.exe` on `windows-latest`. For a versioned release, push a matching tag such as `v1.0.1`; the workflow publishes the portable `.exe` and a Windows installer to GitHub Releases.
+
+The installer is unsigned. Windows may show a SmartScreen warning until the publisher establishes reputation or provides a trusted code-signing certificate.
 
 **Develop:** `dotnet run --project src` or open `src/ScreenInk.csproj` in Visual Studio or Rider.
 

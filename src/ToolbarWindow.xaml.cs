@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
+using System.Windows.Navigation;
 using WF = System.Windows.Forms;
 
 namespace ScreenInk
@@ -194,6 +196,12 @@ namespace ScreenInk
         private void Settings_Click(object sender, RoutedEventArgs e)
         {
             SettingsPanel.Visibility = SettingsPanel.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        private void OpenLink(object sender, RequestNavigateEventArgs e)
+        {
+            Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
+            e.Handled = true;
         }
 
         private void Collapse_Click(object sender, RoutedEventArgs e) => SetCollapsed(!Collapsed);

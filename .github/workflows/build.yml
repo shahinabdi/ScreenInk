@@ -2,7 +2,14 @@ name: Build ScreenInk
 
 on:
   push:
+    branches:
+      - '**'
+    tags:
+      - 'v*'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -20,7 +27,47 @@ jobs:
           -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
           -p:EnableCompressionInSingleFile=true -p:DebugType=none -o dist
 
+      - name: Build installer
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF_NAME -notmatch '^v\d+\.\d+\.\d+$') {
+            throw "Release tags must use the vMAJOR.MINOR.PATCH format."
+          }
+          $version = $env:GITHUB_REF_NAME.Substring(1)
+          [xml]$project = Get-Content src\ScreenInk.csproj -Raw
+          if ($version -ne $project.Project.PropertyGroup.Version) {
+            throw "Release tag version $version does not match the project version."
+          }
+          $compiler = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          if (-not (Test-Path $compiler)) {
+            throw "Inno Setup compiler not found at $compiler."
+          }
+          & $compiler "/DAppVersion=$version" installer\ScreenInk.iss
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+
       - uses: actions/upload-artifact@v4
         with:
           name: ScreenInk-win-x64
           path: dist/ScreenInk.exe
+
+      - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: ScreenInk-Setup
+          path: dist/ScreenInk-Setup-*.exe
+
+      - name: Create GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME.Substring(1)
+          gh release create $env:GITHUB_REF_NAME `
+            "dist\ScreenInk.exe" `
+            "dist\ScreenInk-Setup-$version.exe" `
+            --title "ScreenInk $version" `
+            --generate-notes

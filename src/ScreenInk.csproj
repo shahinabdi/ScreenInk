@@ -12,7 +12,7 @@
     <RootNamespace>ScreenInk</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>icon.ico</ApplicationIcon>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Product>ScreenInk</Product>
     <Description>Draw on top of your Windows screen</Description>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
