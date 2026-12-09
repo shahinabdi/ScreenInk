@@ -61,7 +61,7 @@ namespace ScreenInk
             _toolbar.Left = -10000; // shown off-screen first, then placed once its size is known
             _toolbar.Show();
             _toolbar.SetCollapsed(_settings.ToolbarCollapsed);
-            _toolbar.Place(_settings.ToolbarLeft, _settings.ToolbarTop);
+            _toolbar.Center();
 
             _tray = new TrayIcon(this);
             RegisterHotkeys();
@@ -207,6 +207,14 @@ namespace ScreenInk
             else { _toolbar.Show(); RaiseToolbar(); }
         }
 
+        public void CenterToolbar()
+        {
+            if (_toolbar == null) return;
+            if (!_toolbar.IsVisible) _toolbar.Show();
+            _toolbar.Center();
+            RaiseToolbar();
+        }
+
         public void ToggleEverything()
         {
             if (_toolbar == null) return;
@@ -277,8 +285,6 @@ namespace ScreenInk
             _settings.CaptureFrom(State);
             if (_toolbar != null)
             {
-                _settings.ToolbarLeft = _toolbar.Left;
-                _settings.ToolbarTop = _toolbar.Top;
                 _settings.ToolbarCollapsed = _toolbar.Collapsed;
             }
             _settings.Save();

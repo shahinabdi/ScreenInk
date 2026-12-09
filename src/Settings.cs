@@ -15,8 +15,6 @@ namespace ScreenInk
         public bool Pressure { get; set; } = true;
         public bool Smoothing { get; set; } = true;
         public bool EraseByStroke { get; set; }
-        public double? ToolbarLeft { get; set; }
-        public double? ToolbarTop { get; set; }
         public bool ToolbarCollapsed { get; set; }
 
         public static string Folder =>

@@ -13,6 +13,7 @@ namespace ScreenInk
             var menu = new WF.ContextMenuStrip();
             menu.Items.Add("Draw / mouse\tCtrl+Shift+D", null, (s, e) => App.State.ToggleDraw());
             menu.Items.Add("Show / hide toolbar", null, (s, e) => app.ToggleToolbar());
+            menu.Items.Add("Centre toolbar", null, (s, e) => app.CenterToolbar());
             menu.Items.Add("Hide / show everything\tCtrl+Shift+H", null, (s, e) => app.ToggleEverything());
             menu.Items.Add(new WF.ToolStripSeparator());
             menu.Items.Add("Clear all ink", null, (s, e) => app.ClearAll());

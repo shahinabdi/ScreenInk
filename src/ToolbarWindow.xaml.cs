@@ -76,23 +76,13 @@ namespace ScreenInk
 
         // ---------- placement ----------
 
-        public void Place(double? left, double? top)
+        /// <summary>Centre the toolbar on the primary screen's work area.</summary>
+        public void Center()
         {
             UpdateLayout();
             var wa = SystemParameters.WorkArea;
-            double w = ActualWidth > 0 ? ActualWidth : 110;
-            double h = ActualHeight > 0 ? ActualHeight : 500;
-
-            double l = left ?? wa.Left + 4;
-            double t = top ?? wa.Top + Math.Max(0, (wa.Height - h) / 2);
-
-            double vl = SystemParameters.VirtualScreenLeft, vt = SystemParameters.VirtualScreenTop;
-            double vr = vl + SystemParameters.VirtualScreenWidth, vb = vt + SystemParameters.VirtualScreenHeight;
-            l = Math.Max(vl, Math.Min(l, vr - w));
-            t = Math.Max(vt, Math.Min(t, vb - Math.Min(h, 120)));
-
-            Left = l;
-            Top = t;
+            Left = wa.Left + Math.Max(0, (wa.Width - ActualWidth) / 2);
+            Top = wa.Top + Math.Max(0, (wa.Height - ActualHeight) / 2);
         }
 
         // ---------- state → UI ----------
@@ -220,6 +210,7 @@ namespace ScreenInk
         private void Grip_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             if (_hwnd == IntPtr.Zero) return;
+            if (e.ClickCount == 2) { Center(); e.Handled = true; return; }
             NativeMethods.GetCursorPos(out _dragCursor);
             NativeMethods.GetWindowRect(_hwnd, out _dragWindow);
             _dragging = true;
